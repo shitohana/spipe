@@ -103,14 +103,14 @@ fn double(n: i32) -> i32 {
 
 let input = "42";
 
-let res = spipe!(
+let res = spipe! {
     input
         =>  parse_number
         =>& Ok
         =>@ double
         =>? (as f64)
         =># |v| println!("final value: {}", v)
-);
+};
 
 assert_eq!(res, 84.0);
 ```
@@ -121,14 +121,14 @@ assert_eq!(res, 84.0);
 ```rust
 fn square(n: i32) -> i32 { n * n }
 
-let result = spipe!(
+let result = spipe! {
     4
         =># |v| println!("initial: {}", v)
         =>  square
         =># |v| println!("squared: {}", v)
         =>  |x| x + 10
         =># |v| println!("plus 10: {}", v)
-);
+};
 
 assert_eq!(result, 26);
 ```
@@ -139,12 +139,12 @@ assert_eq!(result, 26);
 ```rust
 let mut result = String::from("hello");
 
-spipe!(
+spipe!{
     result
         => .to_uppercase()
         =>$ .push('!')
         =># |s| println!("Final: {}", s)
-);
+};
 
 assert_eq!(result, "HELLO!");
 ```
@@ -159,13 +159,13 @@ format!("{}{}{}", prefix, content, suffix)
 
 let raw = "core";
 
-let wrapped = spipe!(
+let wrapped = spipe!{
     raw
         => .to_string
         => .to_uppercase
         => .as_str
         => wrap_with_brackets("[", (), "]")
-);
+};
 
 assert_eq!(wrapped, "[CORE]");
 ```
